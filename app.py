@@ -38,4 +38,32 @@ def register():
         return redirect("/login")
 
     return render_template("register.html")
+
+@app.route("/login",methods=["GET", "POST"])
+def login():
+    session.clear()
+
+    if request.method == "POST":
+        if not request.form.get("username"):
+            return warning("Username is required", 400)
+        elif not request.form.get("password"):
+            return warning("Password is required", 400)
+
+        db = get_db()
+        rows = db.execute("SELECT * FROM users WHERE username = ?", (request.form.get("username"),)).fetchall()
+
+        if len(rows) != 1 or not check_password_hash(rows[0]["hash"], request.form.get("password")):
+            return warning("Wrong username or password", 400)
+
+        session["user_id"] = rows[0]["id"]
+        return redirect("/")
+
+    return render_template("login.html")
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect("/login")
+
+
     
