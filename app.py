@@ -115,7 +115,7 @@ def add(deck_id):
 
 @app.route("/card/<int:card_id>/delete", methods=["POST"])
 @login_required
-def delete(card_id):
+def delete_card(card_id):
     db = get_db()
     card = db.execute("SELECT cards.id, cards.deck_id FROM cards JOIN decks ON cards.deck_id = decks.id WHERE cards.id = ? AND decks.user_id = ?", (card_id, session["user_id"])).fetchone()
     if card is None:
@@ -123,3 +123,15 @@ def delete(card_id):
     db.execute("DELETE FROM cards WHERE id = ?", (card_id,))
     db.commit()
     return redirect(f"/deck/{card['deck_id']}")
+
+@app.route("/deck/<int:deck_id>/delete", methods=["POST"])
+@login_required
+def delete_deck(deck_id):
+    db = get_db()
+    deck = db.execute("SELECT * FROM decks WHERE id = ? AND user_id = ?", (deck_id, session["user_id"])).fetchone()
+    if deck is None:
+        return warning("Deck not found", 404)
+    db.execute("DELETE FROM cards WHERE deck_id = ?", (deck_id,))
+    db.execute("DELETE FROM decks WHERE id = ?", (deck_id,))
+    db.commit()
+    return redirect("/")

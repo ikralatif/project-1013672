@@ -10,10 +10,13 @@
               <p><b>Front:</b> {{ card.front }}</p>
               <p><b>Back:</b> {{ card.back }}</p>
               <form action="/card/{{ card.id }}/delete" method="post">
-              <button type="submit">Delete</button>
+              <button type="submit">Delete Card</button>
               </form>
     {% else %}
          <p>No cards yet.</p>
          {% endfor %}
+    <form action="/deck/{{ deck.id }}/delete" method="post">
+        <button type="submit">Delete Deck</button>
+    </form>
 {% endblock %}
 
