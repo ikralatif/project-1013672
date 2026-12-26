@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% block main %}
+    <h1>My Decks</h1>
+    <ul>
+        {% for deck in decks %}
+            <li><a href="/deck/{{ deck.id }}">{{ deck.name }}</a></li>
+        {% else %}
+            <li>No decks yet.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}

@@ -14,7 +14,9 @@ def get_db():
 @app.route("/")
 @login_required
 def index():
-    return "Hello" 
+    db = get_db()
+    decks = db.execute("SELECT * FROM decks WHERE user_id = ?", (session["user_id"],)).fetchall()
+    return render_template("index.html", decks=decks)
 
 @app.route("/register",methods=["GET", "POST"])
 def register():
@@ -66,5 +68,17 @@ def logout():
     session.clear()
     return redirect("/login")
 
-
-    
+@app.route("/create", methods=["GET", "POST"])
+@login_required
+def create():
+    if request.method == "POST":
+        name = request.form.get("name")
+        if not name: 
+            return warning("Please enter a name for your deck", 400)
+        
+        db = get_db()
+        db.execute("INSERT INTO decks (name, user_id) VALUES (?, ?)", (name, session["user_id"]))
+        db.commit()
+        return redirect("/")
+        
+    return render_template("create.html")

@@ -1,0 +1,8 @@
+{% extends "layout.html" %}
+{% block main %}
+    <h1>New Deck</h1>
+    <form action="/create" method="post">
+        <input type="text" name="name" placeholder="Deck Name" required>
+        <button type="submit">Create</button>
+    </form>
+{% endblock %}
