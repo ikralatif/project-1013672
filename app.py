@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, redirect, session 
 import sqlite3
-from helpers import warning, login_required
+from helpers import warning, login_required, next_review_date
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import date 
 
@@ -135,3 +135,14 @@ def delete_deck(deck_id):
     db.execute("DELETE FROM decks WHERE id = ?", (deck_id,))
     db.commit()
     return redirect("/")
+
+@app.route("/study/<int:deck_id>")
+@login_required
+def study(deck_id):
+    db = get_db()
+    deck = db.execute("SELECT * FROM decks WHERE id = ? AND user_id = ?", (deck_id, session["user_id"])).fetchone()
+    if deck is None:
+        return warning("Deck not found", 404)
+    today = date.today().isoformat()
+    card = db.execute("SELECT * FROM cards WHERE deck_id = ? AND next_review <= ? ORDER BY box LIMIT 1", (deck_id, today)).fetchone()
+    return render_template("study.html", deck=deck, card=card)
