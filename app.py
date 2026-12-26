@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, redirect, session
 import sqlite3
 from helpers import warning, login_required
 from werkzeug.security import generate_password_hash, check_password_hash
+from datetime import date 
 
 app = Flask(__name__)
 app.secret_key = "flashcard-study-app-x7rheg4hIL02P"
@@ -82,3 +83,33 @@ def create():
         return redirect("/")
         
     return render_template("create.html")
+
+@app.route("/deck/<int:deck_id>")
+@login_required
+def deck(deck_id):
+    db = get_db()
+    deck = db.execute("SELECT * FROM decks WHERE id = ? AND user_id = ?", (deck_id, session["user_id"])).fetchone()
+    if deck is None:
+        return warning("Deck not found", 404)
+    
+    cards = db.execute("SELECT * FROM cards WHERE deck_id = ?", (deck_id,)).fetchall()
+    return render_template("deck.html", deck=deck, cards=cards)
+
+@app.route("/deck/<int:deck_id>/add", methods=["POST"])
+@login_required
+def add(deck_id):
+    db = get_db()
+    deck = db.execute("SELECT * FROM decks WHERE id = ? AND user_id = ?", (deck_id, session["user_id"])).fetchone()
+    if deck is None:
+        return warning("Deck not found", 404)
+
+    if request.method == "POST":
+        front = request.form.get("front")
+        back = request.form.get("back")
+        if not front or not back:
+            return warning("Front and back of the card required", 400)
+        db.execute("INSERT INTO cards (deck_id, front, back, next_review) VALUES (?, ?, ?, ?)", (deck_id, front, back, date.today().isoformat()))
+        db.commit()
+        return redirect(f"/deck/{deck_id}")
+
+
