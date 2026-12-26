@@ -146,3 +146,25 @@ def study(deck_id):
     today = date.today().isoformat()
     card = db.execute("SELECT * FROM cards WHERE deck_id = ? AND next_review <= ? ORDER BY box LIMIT 1", (deck_id, today)).fetchone()
     return render_template("study.html", deck=deck, card=card)
+
+@app.route("/card/<int:card_id>/review", methods=["POST"])
+@login_required
+def review(card_id):
+    db = get_db()
+    card = db.execute("SELECT cards.id, cards.deck_id, cards.box FROM cards JOIN decks ON cards.deck_id = decks.id WHERE cards.id = ? AND decks.user_id = ?", (card_id, session["user_id"])).fetchone()
+    if card is None:
+        return warning("Card not found", 404)
+    
+    result = request.form.get("result")
+    if result not in ("correct", "wrong"):
+        return warning("No result", 400)
+    if result == "correct":
+        box = min(card["box"] +1, 5)
+    else:
+        box = 1
+
+    db.execute("UPDATE cards SET box = ?, next_review = ? WHERE id = ?", (box, next_review_date(box), card_id))
+    db.execute("INSERT INTO reviews (card_id, result) VALUES (?, ?)", (card_id, result))
+    db.commit()
+    return redirect(f"/study/{card['deck_id']}")
+    
