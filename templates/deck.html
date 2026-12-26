@@ -9,7 +9,11 @@
    {% for card in cards %}
               <p><b>Front:</b> {{ card.front }}</p>
               <p><b>Back:</b> {{ card.back }}</p>
+              <form action="/card/{{ card.id }}/delete" method="post">
+              <button type="submit">Delete</button>
+              </form>
     {% else %}
          <p>No cards yet.</p>
          {% endfor %}
 {% endblock %}
+
