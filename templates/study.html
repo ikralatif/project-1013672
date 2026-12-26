@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% block main %}
+
+<h1>Study: {{ deck.name }}</h1>
+{% if card is none %}
+<p>No cards to study today</p>
+<a href="/deck/{{ deck.id }}">Back to deck</a>
+{% else %}
+<div id="card">
+    <p id="front"><b>{{ card.front }}</b></p>
+    <p id="back" hidden>{{ card.back }}</p>
+</div>
+<p>Click the card</p>
+<div id="answers" hidden>
+    <form action="/card/{{card.id}}/review" method="post">
+        <input type="hidden" name="result" value="correct">
+        <button type="submit">CORRECT</button>
+    </form>
+    <form action="/card/{{card.id}}/review" method="post">
+        <input type="hidden" name="result" value="wrong">
+        <button type="submit">WRONG</button>
+    </form>
+</div>
+{% endif %}
+{% endblock %}
