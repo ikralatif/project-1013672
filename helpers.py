@@ -18,3 +18,10 @@ def next_review_date(box):
     days = {1: 1, 2: 2, 3: 4, 4: 7, 5: 14}
     return (date.today()+ timedelta(days=days[box])).isoformat()
    
+def search_decks(decks, query):
+    result = []
+    query = query.lower()
+    for deck in decks:
+        if query in deck["name"].lower():
+            result.append(deck)
+    return result

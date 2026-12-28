@@ -1,6 +1,10 @@
 {% extends "layout.html" %}
 {% block main %}
     <h1>My Decks</h1>
+        <form action="/" method="get">
+            <input type="text" name="q" placeholder="Search decks">
+            <button type="submit">Search</button>
+        </form>
     <ul>
         {% for deck in decks %}
             <li><a href="/deck/{{ deck.id }}">{{ deck.name }}</a></li>

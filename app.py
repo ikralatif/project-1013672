@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, redirect, session 
 import sqlite3
-from helpers import warning, login_required, next_review_date
+from helpers import warning, login_required, next_review_date, search_decks
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import date 
 
@@ -17,6 +17,9 @@ def get_db():
 def index():
     db = get_db()
     decks = db.execute("SELECT * FROM decks WHERE user_id = ?", (session["user_id"],)).fetchall()
+    q = request.args.get("q", "")
+    if q:
+        decks = search_decks(decks, q)
     return render_template("index.html", decks=decks)
 
 @app.route("/register",methods=["GET", "POST"])
