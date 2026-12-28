@@ -6,6 +6,7 @@
 <p>No cards to study today</p>
 <a href="/deck/{{ deck.id }}">Back to deck</a>
 {% else %}
+<p><b>Box: {{ card.box }}</b></p>
 <div id="card">
     <p id="front"><b>{{ card.front }}</b></p>
     <p id="back" hidden>{{ card.back }}</p>
