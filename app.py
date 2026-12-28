@@ -168,3 +168,22 @@ def review(card_id):
     db.commit()
     return redirect(f"/study/{card['deck_id']}")
     
+@app.route("/card/<int:card_id>/edit", methods = ["GET", "POST"])
+@login_required
+def edit(card_id):
+    db = get_db()
+    card = db.execute("SELECT cards.id, cards.deck_id, cards.front, cards.back FROM cards JOIN decks ON cards.deck_id = decks.id WHERE cards.id = ? AND decks.user_id = ?", (card_id, session["user_id"])).fetchone()
+    if card is None:
+        return warning("Card not found", 404)
+
+    if request.method == "POST":
+        front = request.form.get("front")
+        back = request.form.get("back")
+        if not front or not back:
+            return warning("Fill both sides", 400)
+        db.execute("UPDATE cards SET front = ?, back = ? WHERE id =?", (front, back, card_id))
+        db.commit()
+        return redirect(f"/deck/{card['deck_id']}")
+
+    return render_template("edit.html", card=card)
+                                

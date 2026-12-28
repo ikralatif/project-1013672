@@ -9,6 +9,7 @@
    {% for card in cards %}
               <p><b>Front:</b> {{ card.front }}</p>
               <p><b>Back:</b> {{ card.back }}</p>
+              <a href="/card/{{ card.id }}/edit">Edit</a>
               <form action="/card/{{ card.id }}/delete" method="post">
               <button type="submit">Delete Card</button>
               </form>

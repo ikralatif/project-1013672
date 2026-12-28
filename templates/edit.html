@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% block main %}
+
+<h1>Edit Card</h1>
+<form action="/card/{{ card.id }}/edit" method="post">
+<input type="text" name="front" value="{{ card.front }}" required>
+<input type="text" name="back" value="{{ card.back }}" required>
+<button type="submit">Save Card</button>
+<a href="/deck/{{ card.deck_id }}">Cancel</a>
+</form>
+{% endblock %}
