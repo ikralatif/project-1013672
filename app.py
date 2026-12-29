@@ -12,6 +12,16 @@ def get_db():
     db.row_factory = sqlite3.Row
     return db
 
+def init_db():
+    db = get_db()
+    table = db.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'users'").fetchone()
+    if table is None:
+        with open("schema.sql") as f:
+            db.executescript(f.read())
+        db.commit()
+
+init_db()
+
 @app.route("/")
 @login_required
 def index():
