@@ -26,7 +26,7 @@ init_db()
 @login_required
 def index():
     db = get_db()
-    decks = db.execute("SELECT * FROM decks WHERE user_id = ?", (session["user_id"],)).fetchall()
+    decks = db.execute("SELECT decks.id, decks.name, COUNT(cards.id) AS card_count FROM decks LEFT JOIN cards ON  cards.deck_id = decks.id WHERE decks.user_id = ? GROUP BY decks.id", (session["user_id"],)).fetchall()
     q = request.args.get("q", "")
     if q:
         decks = search_decks(decks, q)
