@@ -24,3 +24,17 @@ Prompt: Help how to edit a card, how to add a search algorithm. I sent photos of
 What I used: Outline of the edit route and search function. Claude pointed at typos in my code.
 What I changed: I wrote the SQL and the code myself and wrote the search_decks algorithm with help. I fixed the typos.
 
+## 29.12.2026 - Claude 
+- Prompt: How to create the database automatically for a clean copy.
+- What I used : an init_db skeleton.
+- What I changed: I wrote the init_db with help and ran and tested everything.
+
+## 30.12.2026 - Claude 
+- Prompt: How to show the number of cards in decks. I sent photos of that SQL and asked if it was correct. 
+- What I used: A SQL skeleton with LEFT JOIN, COUNT and GROUP BY with blanks.
+- What I changed: I filled in the blanks, fixed my own typos and tested it in the browser.
+
+## 30.12.2026 - Claude 
+- Prompt: Asked for help with the CSS and the design of the app (sizes, padding sizes, margin sizes, gap sizes, px sizes,layout of login, and study card)
+- What I used: All the size suggestions, help for the card style.
+- What I changed: I chose my own colours, changed values, fixed syntax errors myself and tested every page in the browser. 
