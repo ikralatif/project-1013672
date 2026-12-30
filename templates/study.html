@@ -15,11 +15,11 @@
 <div id="answers" hidden>
     <form action="/card/{{card.id}}/review" method="post">
         <input type="hidden" name="result" value="correct">
-        <button type="submit">CORRECT</button>
+        <button class="correct" type="submit">CORRECT</button>
     </form>
     <form action="/card/{{card.id}}/review" method="post">
         <input type="hidden" name="result" value="wrong">
-        <button type="submit">WRONG</button>
+        <button class="wrong" type="submit">WRONG</button>
     </form>
 </div>
 {% endif %}

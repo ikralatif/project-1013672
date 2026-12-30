@@ -9,7 +9,10 @@
     <ul>
         {% for deck in decks %}
             <li><a href="/deck/{{ deck.id }}">{{ deck.name }}</a>
-            ({{ deck.card_count }} cards)</li>
+        <span>
+            <a href="/study/{{ deck.id }}">Study</a>
+            ({{ deck.card_count }} cards)
+        </span></li>
         {% else %}
             <li>No decks yet.</li>
         {% endfor %}

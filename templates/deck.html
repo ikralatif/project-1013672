@@ -7,11 +7,11 @@
        <button type="submit">Add Card</button>
    </form>
    {% for card in cards %}
+              <a href="/card/{{ card.id }}/edit" style="float: right;">Edit</a>
               <p><b>Front:</b> {{ card.front }}</p>
               <p><b>Back:</b> {{ card.back }}</p>
-              <p><b>Box: {{ card.box }}</b></p>
-              <p><b>Next review: {{ card.next_review }}</b></p>
-              <a href="/card/{{ card.id }}/edit">Edit</a>
+              <p><b>Box:</b> {{ card.box }}</p>
+              <p><b>Next review:</b> {{ card.next_review }}</p>
               <form action="/card/{{ card.id }}/delete" method="post">
               <button type="submit">Delete Card</button>
               </form>
