@@ -1,12 +1,16 @@
-# project-1013672
-
 # Flashcard Study App
-Ikra Latif 
-  
-1013672
+Ikra Latif - 1013672
+∆
+project-1013672
 
-This is a flashcard app with leitner boxes. You can add flashcards, study your cards 
-and the app decides when to show each one again.
+This is a flashcard app with Leitner boxes. You can add flashcards, study your cards 
+and the app decides when to show each one again. It is useful for everyone but especially for students for studying.
+
+## Demonstration video:
+
+## Instructions for running:
+- pip install -r requirements.txt 
+- flask run
 
 ## Database design
 - users (id, username, hash)
@@ -35,3 +39,20 @@ and the app decides when to show each one again.
 - My Decks: list of decks, search box
 - Deck: add card, list of cards, box number and next review date, edit/delete buttons
 - Study: Front of a card, click to see the back, then choose CORRECT or WRONG
+
+## Files purposes
+- app.py: the main Flask file with routes, login and database functions.
+- helpers.py: my helper functions.
+- schema.sql: creates the 4 tables of the database.
+- requirements.txt: Python packages for running the app.
+- templates/: HTML pages with Jinja.
+- static/styles.css: For styling my app.
+- static/script.js: To display cards front and back by clicking.
+- AI_Log.md: It shows where I used AI.
+
+## Design decisions
+- Database: I used 4 tables users, decks, cards, reviews.
+- Leitner box: I used leitner box system, it shows difficult cards more and easy cards less. If your answer is correct the card goes up one box (max 5) if it's wrong it goes back to box 1. The review day gaps are 1, 2, 4, 7 and 14 days.
+- Search: I used a linear search algorithm for searching decks by their names.
+- Auto database: init_db creates tables itself on the first run.
+
