@@ -4,7 +4,7 @@ What I used: It said that I should add .gitignore, and corrected a few route nam
 What I changed: I added .gitignore, corrected my mistakes and added what was missing. I wrote the final schema and plan myself.
 
 ## 24.12.2026 Claude:
-Prompt: What is Jinja, give me an example. How to connect SQL to Python.How to ignore the pycache folder. I also sent photos of my layout and app.py and asked if they were correct.
+Prompt: What is Jinja, give me an example. How to connect SQL to Python. How to ignore the pycache folder. I also sent photos of my layout and app.py and asked if they were correct.
 What I used: Explanation of Jinja, how sqlite3 connects, adding __pycache__ to .gitignore. Claude pointed at wrong lines in my code.
 What I changed: I wrote layout.html and my templates myself, wrote get_db, added __pycache__ to .gitignore and fixed the wrong lines.
 
@@ -38,3 +38,4 @@ What I changed: I wrote the SQL and the code myself and wrote the search_decks a
 - Prompt: Asked for help with the CSS and the design of the app (sizes, padding sizes, margin sizes, gap sizes, px sizes,layout of login, and study card)
 - What I used: All the size suggestions, help for the card style.
 - What I changed: I chose my own colours, changed values, fixed syntax errors myself and tested every page in the browser. 
+

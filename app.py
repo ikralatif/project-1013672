@@ -12,6 +12,7 @@ def get_db():
     db.row_factory = sqlite3.Row
     return db
 
+# it creates the tables from schema.sql on the first run
 def init_db():
     db = get_db()
     table = db.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'users'").fetchone()
@@ -160,6 +161,7 @@ def study(deck_id):
     card = db.execute("SELECT * FROM cards WHERE deck_id = ? AND next_review <= ? ORDER BY box LIMIT 1", (deck_id, today)).fetchone()
     return render_template("study.html", deck=deck, card=card)
 
+# If it's correct box +1 (max 5), if it's wrong box 1
 @app.route("/card/<int:card_id>/review", methods=["POST"])
 @login_required
 def review(card_id):

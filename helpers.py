@@ -13,11 +13,12 @@ def login_required(f):
         return f(*args, **kwargs)
     return decorated_function
 
-
+# Review day that depends on the box number.
 def next_review_date(box):
     days = {1: 1, 2: 2, 3: 4, 4: 7, 5: 14}
     return (date.today()+ timedelta(days=days[box])).isoformat()
-   
+
+# Linear search for searching the decks by their names
 def search_decks(decks, query):
     result = []
     query = query.lower()

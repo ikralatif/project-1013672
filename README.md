@@ -1,10 +1,10 @@
 # Flashcard Study App
 Ikra Latif - 1013672
-∆
+
 project-1013672
 
 This is a flashcard app with Leitner boxes. You can add flashcards, study your cards 
-and the app decides when to show each one again. It is useful for everyone but especially for students for studying.
+and the app decides when to show each one again. It is useful for everyone who wants to study, especially students.
 
 ## Demonstration video:
 
