@@ -7,6 +7,7 @@ This is a flashcard app with Leitner boxes. You can add flashcards, study your c
 and the app decides when to show each one again. It is useful for everyone who wants to study, especially students.
 
 ## Demonstration video:
+https://youtu.be/VxuGHNv4L_4?si=ZEnt5uMbZR4s73fj
 
 ## Instructions for running:
 - pip install -r requirements.txt 

@@ -39,3 +39,7 @@ What I changed: I wrote the SQL and the code myself and wrote the search_decks a
 - What I used: All the size suggestions, help for the card style.
 - What I changed: I chose my own colours, changed values, fixed syntax errors myself and tested every page in the browser. 
 
+## 31.12.2026 - Claude
+- Prompt: I sent my project and asked if it was all correct and according to the brief.
+- What I used: Small fixes (small typo and warning page link).
+- What I changed: I fixed the mistakes myself.
